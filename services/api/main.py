@@ -50,6 +50,7 @@ from .jobs import locked, settle
 from .schemas import AnalysisCreate, AreaCreate, ProfilePatch, ProjectCreate, ProjectPatch, SceneSearch
 from .storage import GCSStorage, StorageError, storage_for
 from .supabase_storage import SupabaseStorage
+from .temporal import validate_temporal_inputs
 from .responses import DeletionRequestView, DashboardView
 from .responses import (
     AnalysisView,
@@ -620,8 +621,10 @@ def enqueue(
         if len(body.input_analysis_ids) != 2:
             raise HTTPException(400, "TWO_SUCCESSFUL_INPUTS_REQUIRED")
         inputs = [analysis_owned(db, user, ident) for ident in body.input_analysis_ids]
-        if inputs[0].provenance.get("sensor", SENTINEL) != inputs[1].provenance.get("sensor", SENTINEL):
-            raise HTTPException(400, "CROSS_SENSOR_TEMPORAL_COMPARISON_REQUIRES_HARMONIZATION")
+        try:
+            validate_temporal_inputs(inputs, aoi_id=area.id, project_id=str(body.project_id))
+        except ValueError as exc:
+            raise HTTPException(400, str(exc)) from exc
     allowed_params = {
         "cloud_mask",
         "mask_scl_2",

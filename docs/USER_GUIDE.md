@@ -1,5 +1,11 @@
 # User guide / Guia de utilização
 
+## Online test update — 30 November 2026
+
+The hosted profile at https://geo-analise.vercel.app uses a 10 km² AOI limit, three daily analyses, ten daily attempts and one concurrent job per organization. Settings and area guidance read the actual API limits; the 100 km²/five-credit values below describe the original local defaults. Google login is owner-confirmed; three real Sentinel analyses completed and published 21 private artifacts. Full download and online Landsat validation remain pending.
+
+Temporal comparison now offers later results only for the same index, sensor, project and AOI, ordered by acquisition time. The API also rejects duplicate, reversed, incomplete and incompatible inputs before creating a job or reserving quota; the worker repeats those checks. Invalid input no longer creates an avoidable failed processing attempt.
+
 ## English
 
 The local laboratory is an explicitly isolated test environment. Create a project, then draw a polygon or import one GeoJSON feature / shapefile ZIP. ZIP imports require .shp, .shx, .dbf and .prj for the same layer. The server validates geometry and geodesic area; the limit is 100 km².

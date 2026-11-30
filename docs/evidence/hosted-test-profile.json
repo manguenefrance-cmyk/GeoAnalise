@@ -1,14 +1,16 @@
 {
-  "date": "2026-11-24",
-  "source_commit": "aefed91087f06c4889e4d66dd6316e28adadeb92",
+  "date": "2026-11-30",
+  "source_commit": "454977093a9f75f9915eaf9438dea0a26b17f815",
   "frontend": {
     "url": "https://geo-analise.vercel.app",
     "http_checks": {
       "/": 200,
       "/auth/login": 200,
-      "/api/healthz": 404
+      "/api/healthz": 200,
+      "/api/readyz": 200,
+      "/api/v1/me_without_token": 401
     },
-    "backend_connected": false
+    "backend_connected": true
   },
   "firebase": {
     "project_id": "arcambe-geoanalytics",
@@ -16,11 +18,14 @@
     "authorized_domains": [
       "localhost",
       "arcambe-geoanalytics.firebaseapp.com",
-      "arcambe-geoanalytics.web.app"
+      "arcambe-geoanalytics.web.app",
+      "geo-analise.vercel.app"
     ],
-    "vercel_domain_authorized": false,
-    "backend_admin_credentials_configured": false,
-    "real_user_end_to_end_verified": false
+    "vercel_domain_authorized": true,
+    "backend_admin_credentials_configured": true,
+    "real_user_end_to_end_verified": false,
+    "owner_confirmed_google_login": true,
+    "authenticated_sentinel_processing_verified": true
   },
   "supabase": {
     "project_id": "bmoabalkqotxrswcraby",
@@ -33,7 +38,7 @@
       "recurrence": "monthly"
     },
     "application_tables_created": true,
-    "artifact_bucket_created": false,
+    "artifact_bucket_created": true,
     "security_advisors": [
       {
         "name": "rls_enabled_no_policy",
@@ -48,9 +53,6 @@
     "alembic_revision": "0003",
     "spatial_index_verified": true,
     "aoi_trigger_live_verified": true,
-    "temporary_validation_rows_rolled_back": true,
-    "projects_after_verification": 0,
-    "areas_after_verification": 0,
     "anon_schema_access": false,
     "browser_schema_access": false,
     "public_rest_probe": {
@@ -58,34 +60,36 @@
       "code": "PGRST106",
       "message": "Invalid schema: arcambe"
     },
-    "resolved_advisor": "function_search_path_mutable"
+    "resolved_advisor": "function_search_path_mutable",
+    "artifact_bucket_public": false,
+    "stored_object_count": 21,
+    "initial_schema_verification": {
+      "date": "2026-11-24",
+      "temporary_validation_rows_rolled_back": true,
+      "projects_after_verification": 0,
+      "areas_after_verification": 0
+    }
   },
   "render": {
     "workspace_id": "tea-d8o8nfcm0tmc73cf764g",
     "blueprint_id": "exs-dc2q9hm7bikc739du5ng",
-    "planned_sync_id": "exe-dc2qesivcj2c73ao9r5g",
-    "dashboard_url": "https://dashboard.render.com/blueprint/exs-dc2q9hm7bikc739du5ng/sync/exe-dc2qesivcj2c73ao9r5g",
-    "planning_outcome": "planned",
-    "planned_resources": [
-      {
-        "name": "arcambe-api-ux2b",
-        "type": "web",
-        "plan": "free",
-        "region": "frankfurt"
-      }
-    ],
+    "dashboard_url": "https://dashboard.render.com/web/srv-dc3tbtc9v7es73d7lcs0",
     "required_private_env": [
       "DATABASE_URL",
       "SUPABASE_SERVICE_KEY"
     ],
     "required_secret_file": "firebase-admin.json",
-    "plan_approved": false,
-    "service_created": false,
-    "api_deployed": false
+    "plan_approved": true,
+    "service_created": true,
+    "api_deployed": true,
+    "service_id": "srv-dc3tbtc9v7es73d7lcs0",
+    "url": "https://arcambe-api-ux2b.onrender.com",
+    "live_deploy_id": "dep-dc609ni9lscs73ftjmkg",
+    "plan": "free"
   },
   "verification": {
-    "ci_run_id": 45421022570,
-    "ci_url": "https://github.com/manguenefrance-cmyk/GeoAnalise/actions/runs/45421022570",
+    "ci_run_id": 46254750475,
+    "ci_url": "https://github.com/manguenefrance-cmyk/GeoAnalise/actions/runs/46254750475",
     "python_tests_passed": 183,
     "checks": [
       {
@@ -107,16 +111,37 @@
     ],
     "storage_tests_use_mock_http": true,
     "real_supabase_storage_roundtrip": false,
-    "free_host_memory_measured": false
+    "free_host_memory_measured": false,
+    "real_supabase_publication_observed": true
   },
   "remaining": [
-    "Create private artifact bucket",
-    "Set private server credentials in provider consoles",
-    "Authorize Vercel domain in Firebase",
-    "Review and approve Render plan after secret configuration",
-    "Set Vercel API_URL and redeploy",
-    "Validate real accounts, Sentinel/Landsat analysis, export and restart persistence",
+    "Verify completed downloads and COG contents from the online UI",
+    "Validate online Landsat analysis and temporal comparison after selection fix",
+    "Validate email registration, recovery, verification and revocation lifecycle",
+    "Validate isolation between two real accounts and restart persistence",
+    "Measure free-host resource use and backup/restore operation",
     "Implement subscription and sandbox payment completion gates"
   ],
-  "owner_paid_resources_created": false
+  "owner_paid_resources_created": false,
+  "online_activity": {
+    "observed_at": "2026-11-30",
+    "application_user_count": 1,
+    "project_count": 1,
+    "analysis_count": 4,
+    "successful_sentinel_operations": {
+      "NDVI": 2,
+      "NBR": 1
+    },
+    "private_artifact_count": 21,
+    "signed_download_requests": 1,
+    "completed_download_bytes_verified": false,
+    "failed_operations": [
+      {
+        "operation": "temporal_diff",
+        "code": "TEMPORAL_ORDER_REQUIRED",
+        "reason": "Same completed analysis selected twice"
+      }
+    ],
+    "evidence_basis": "Read-only aggregate database queries; owner confirmation of Google login. No private user identifiers or signed URLs included."
+  }
 }

@@ -16,10 +16,11 @@ from services.processor.engine import composite, pca, ratio, statistics, tempora
 from services.processor.exports import export_products
 from services.processor.raster import read_scene
 from services.processor.registry import REGISTRY, calculate
-from services.processor.sensors import SENTINEL, native_bands, native_formula
+from services.processor.sensors import native_bands, native_formula
 from .config import settings
 from .db import AOI, Analysis, Artifact, Audit, Job, Organization, Scene, Session, Usage, now
 from .storage import storage_for
+from .temporal import validate_temporal_inputs
 
 logger = logging.getLogger("arcambe.worker")
 
@@ -84,23 +85,10 @@ def run_job(job_id):
                 from rasterio.warp import reproject
 
                 previous = [db.get(Analysis, i) for i in analysis.input_analysis_ids]
-                if len(previous) != 2 or any(a.status != "succeeded" for a in previous):
-                    raise ValueError("TWO_SUCCESSFUL_INPUTS_REQUIRED")
-                if previous[0].provenance.get("sensor", SENTINEL) != previous[1].provenance.get(
-                    "sensor", SENTINEL
-                ):
-                    raise ValueError("CROSS_SENSOR_TEMPORAL_COMPARISON_REQUIRES_HARMONIZATION")
-                if (
-                    previous[0].operation_kind != "index"
-                    or previous[1].operation_kind != "index"
-                    or previous[0].operation_id != previous[1].operation_id
-                ):
-                    raise ValueError("TEMPORAL_SEMANTICS_MISMATCH")
-                if previous[0].aoi_id != analysis.aoi_id or previous[1].aoi_id != analysis.aoi_id:
-                    raise ValueError("TEMPORAL_AOI_MISMATCH")
-                dates = [a.provenance.get("acquired_at") for a in previous]
-                if not all(dates) or dates[1] <= dates[0]:
-                    raise ValueError("TEMPORAL_ORDER_REQUIRED")
+                validate_temporal_inputs(
+                    previous, aoi_id=analysis.aoi_id, project_id=analysis.project_id
+                )
+                dates = [a.provenance["acquired_at"] for a in previous]
                 reference = max(previous, key=lambda a: a.provenance["resolution_m"])
                 ref_file = db.scalar(
                     select(Artifact).where(

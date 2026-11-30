@@ -1,6 +1,6 @@
 # Release evidence — 20 November 2026
 
-Status: **source published; Linux production container integration verified; live production deployment pending**.
+Current status — 30 November 2026: **free online deployment connected; Google login owner-confirmed; three real Sentinel analyses completed with 21 private products. Commercial completion and full end-to-end release approval remain pending.** The sections dated 20 November retain the earlier release evidence; current hosted evidence is in `docs/evidence/hosted-test-profile.json`.
 
 ## Verified
 
@@ -36,7 +36,7 @@ Status: **source published; Linux production container integration verified; liv
 - [x] Configurable daily attempt ceiling and tests for refund/cancellation abuse.
 - [ ] Automated browser E2E CI.
 
-No live cloud deployment, paid billing or production readiness is claimed. QGIS evidence is from the independent headless engine, not a manual desktop review.
+The free online deployment is now live. Paid billing and commercial production readiness are not claimed. QGIS evidence is from the independent headless engine, not a manual desktop review.
 
 ## Browser evidence — 19 November 2026
 

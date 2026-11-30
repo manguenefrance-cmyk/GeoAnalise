@@ -69,7 +69,7 @@ export const en = {
   areaName: "Study area name",
   noArea: "Define a study area to continue.",
   maxArea:
-    "Maximum area: 100 km². WGS84 coordinates; area calculated geodesically.",
+    "Maximum area: {limit} km². WGS84 coordinates; area calculated geodesically.",
   drawHelp:
     "Click the map to add vertices. Finish with at least 3 points. You can also paste coordinates below.",
   coordinates: "Coordinate input",
@@ -112,7 +112,9 @@ export const en = {
   earlier: "Earlier analysis",
   later: "Later analysis",
   temporalHelp:
-    "Select two successful results of the same index and study area. Computes date2 − date1 on the coarser grid.",
+    "Select an earlier result, then a later result of the same index, sensor and study area. Computes date2 − date1 on the coarser grid.",
+  temporalNoLater:
+    "There is no later result of the same index. Select an earlier acquisition or calculate that index for a later scene.",
   pcaHelp:
     "Select 3–10 bands. The output contains component rasters, eigenvectors and explained variance.",
   selectResult: "Select an analysis to inspect its result.",
@@ -270,7 +272,7 @@ export const pt: typeof en = {
   areaName: "Nome da área de estudo",
   noArea: "Defina uma área de estudo para continuar.",
   maxArea:
-    "Área máxima: 100 km². Coordenadas WGS84; cálculo geodésico da área.",
+    "Área máxima: {limit} km². Coordenadas WGS84; cálculo geodésico da área.",
   drawHelp:
     "Clique no mapa para adicionar vértices. Conclua com pelo menos 3 pontos. Pode também colar coordenadas abaixo.",
   coordinates: "Introduzir coordenadas",
@@ -314,7 +316,9 @@ export const pt: typeof en = {
   earlier: "Análise anterior",
   later: "Análise posterior",
   temporalHelp:
-    "Selecione dois resultados concluídos do mesmo índice e área. Calcula data2 − data1 na grelha de menor resolução.",
+    "Selecione um resultado anterior e depois um posterior do mesmo índice, sensor e área. Calcula data2 − data1 na grelha de menor resolução.",
+  temporalNoLater:
+    "Não há um resultado posterior do mesmo índice. Escolha uma aquisição mais antiga ou calcule esse índice para uma cena posterior.",
   pcaHelp:
     "Selecione 3–10 bandas. O resultado contém componentes, vetores próprios e variância explicada.",
   selectResult: "Selecione uma análise para inspecionar o resultado.",
@@ -483,8 +487,8 @@ export const errors: Record<string, [string, string]> = {
     "Limite diário ou de trabalhos simultâneos atingido. Aguarde o trabalho ativo ou tente amanhã.",
   ],
   AOI_AREA_LIMIT: [
-    "The area must be between 0 and 100 km².",
-    "A área deve ser superior a 0 e até 100 km².",
+    "The area must be greater than zero and within your account limit. Check Usage and limits.",
+    "A área deve ser superior a zero e respeitar o limite da sua conta. Consulte Utilização e limites.",
   ],
   INVALID_POLYGON: [
     "Use a valid polygon without self-intersections.",
@@ -521,6 +525,18 @@ export const errors: Record<string, [string, string]> = {
   TEMPORAL_ORDER_REQUIRED: [
     "Select the earlier acquisition first and a later acquisition second.",
     "Selecione primeiro a aquisição anterior e depois a posterior.",
+  ],
+  TEMPORAL_SEMANTICS_MISMATCH: [
+    "Select two completed results of the same spectral index.",
+    "Selecione dois resultados concluídos do mesmo índice espectral.",
+  ],
+  TEMPORAL_AOI_MISMATCH: [
+    "Select results from the current project and study area.",
+    "Selecione resultados do projeto e da área de estudo atuais.",
+  ],
+  TWO_SUCCESSFUL_INPUTS_REQUIRED: [
+    "Temporal difference requires two completed input analyses.",
+    "A diferença temporal exige duas análises de entrada concluídas.",
   ],
   LOW_VALID_FRACTION: [
     "Less than half of the study area has valid pixels.",

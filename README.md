@@ -6,11 +6,11 @@ Repositório de desenvolvimento: [manguenefrance-cmyk/GeoAnalise](https://github
 
 Aplicação WebGIS em Next.js/TypeScript, API FastAPI e processamento Rasterio/NumPy. Implementação iniciada a partir do pacote de especificações v1 de 17 de novembro de 2026. O original está preservado em `ARCAMBE_GeoAnalytics_Codex/`.
 
-**Estado:** a interface está publicada em [geo-analise.vercel.app](https://geo-analise.vercel.app). A API, o processamento e a base de dados ainda não estão ligados a essa publicação. A versão local 0.3.0 funciona; os módulos comerciais ainda não estão completos. Consulte `MVP_RELEASE_CHECKLIST.md` e `docs/DELIVERY_REPORT.md` para evidências e limitações.
+**Estado em 30 de novembro de 2026:** interface e API ligadas em [geo-analise.vercel.app](https://geo-analise.vercel.app), com PostgreSQL/PostGIS e armazenamento privado no Supabase. O proprietário confirmou o login Google; três análises Sentinel reais (dois NDVI e um NBR) concluíram e guardaram 21 produtos. A descarga completa, o percurso Landsat online e os módulos comerciais ainda precisam de validação/conclusão. Consulte `docs/evidence/hosted-test-profile.json` e `MVP_RELEASE_CHECKLIST.md`.
 
 ## Testes sem gastos
 
-O orçamento atual é zero. Manter Firebase **Spark**, sem cartão, Cloud Billing ou Blaze. A interface usa Vercel **Hobby**. Foi preparado um perfil de teste da API no Render **Free**, com PostgreSQL/PostGIS e armazenamento privado no Supabase **Free**. As integrações estão ligadas e o projeto Supabase já foi criado; as credenciais privadas e a implantação da API ainda precisam de configuração e validação. Ver [passos atuais](docs/COLOCAR_ONLINE.pt.md) e [configuração da API gratuita](docs/API_GRATUITA.pt.md). A instalação paga fica adiada.
+O orçamento atual é zero. Manter Firebase **Spark**, sem cartão, Cloud Billing ou Blaze, Vercel **Hobby**, Render **Free** e Supabase **Free**. O teste online aplica até 10 km² por área, três análises diárias, dez tentativas e um trabalho simultâneo por organização; Definições mostra os limites efetivos da API. Ver [passos atuais](docs/COLOCAR_ONLINE.pt.md) e [configuração da API gratuita](docs/API_GRATUITA.pt.md). A instalação paga fica adiada.
 
 ## Escopo final confirmado
 

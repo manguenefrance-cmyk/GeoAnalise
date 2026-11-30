@@ -1,8 +1,8 @@
 # Colocar ARCAMBE GeoAnalytics online
 
-Estado em 24 de novembro de 2026: interface publicada em [geo-analise.vercel.app](https://geo-analise.vercel.app), no plano Vercel Hobby. A API, a base de dados e o processamento ainda não estão ligados à interface publicada. O projeto Firebase `arcambe-geoanalytics` está no plano Spark; a configuração pública está integrada. Não foi criado nenhum recurso pago.
+Estado em 30 de novembro de 2026: interface e API ligadas em [geo-analise.vercel.app](https://geo-analise.vercel.app), com Vercel Hobby, Render Free, Firebase Spark e Supabase Free. O login Google foi confirmado pelo proprietário e três análises Sentinel concluíram com 21 produtos privados. Não foi criado nenhum recurso pago.
 
-A próxima implantação tem código preparado para Render Free e Supabase Free. O projeto Supabase `bmoabalkqotxrswcraby` foi criado no plano Free; o Render tem um Blueprint preparado, ainda sem aplicação do plano. Seguir [API gratuita](API_GRATUITA.pt.md) para os segredos, schema privado, armazenamento de resultados e verificação completa. As duas integrações já estão ligadas, mas os segredos ainda precisam de ser configurados nas consolas; este estado não é uma implantação da API concluída.
+O serviço `arcambe-api-ux2b` está ativo em `https://arcambe-api-ux2b.onrender.com`. `API_URL` foi configurada na Vercel e o domínio `geo-analise.vercel.app` está autorizado no Firebase. As credenciais privadas foram introduzidas pelo proprietário diretamente nas consolas. Seguir [API gratuita](API_GRATUITA.pt.md) para reconfiguração e limites. Ainda faltam verificação de downloads completos, Landsat online, recuperação de conta, isolamento entre duas contas e preparação comercial. As secções de 20 de novembro abaixo conservam os passos de configuração inicial.
 
 ## Fase atual: testes com orçamento zero — 20 de novembro de 2026
 

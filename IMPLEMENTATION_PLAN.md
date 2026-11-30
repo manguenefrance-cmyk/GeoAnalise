@@ -49,7 +49,7 @@ Payment provider eligibility, merchant account, final pricing and transaction cu
 ## External dependencies and decisions
 
 - Docker is absent on this host. Provide Compose; validate local SQLite fallback separately. PostgreSQL/PostGIS remains the deployment database.
-- Firebase public configuration has been supplied and the frontend is deployed on Vercel Hobby. Backend administrative credentials, hosted database/storage and processing still require setup and live validation. GCP/Cloud Tasks and billing remain unprovisioned.
+- Firebase, Vercel Hobby, Render Free and Supabase Free are connected online. Google login is owner-confirmed and three real Sentinel analyses completed with 21 private products. Downloads, online Landsat, account lifecycle and isolation between two real accounts still require validation. GCP/Cloud Tasks and billing remain unprovisioned.
 - Explicit `APP_ENV=test` enables deterministic synthetic **test raster** workflows. Production forbids test bearer tokens and fixture endpoints.
 - Sites hosting uses Workers, which cannot run the specified Python/GDAL/PostGIS system. Develop this repository locally; do not publish an isolated frontend as a functioning deployment. Deployment requires the API/worker/database architecture.
 - Original remote-sensing book is not present in the ZIP; do not claim to have inspected it or redistribute it.

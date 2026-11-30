@@ -151,6 +151,32 @@ export default function Workbench() {
     ["queued", "running"].includes(a.status),
   );
   const completed = analyses.filter((a) => a.status === "succeeded");
+  const temporalInputs = completed
+    .filter(
+      (a) =>
+        a.project_id === projectId &&
+        a.aoi_id === areaId &&
+        a.operation_kind === "index" &&
+        (a.provenance.sensor || "sentinel-2") === sensor &&
+        Number.isFinite(Date.parse(String(a.provenance.acquired_at))),
+    )
+    .sort(
+      (a, b) =>
+        Date.parse(String(a.provenance.acquired_at)) -
+        Date.parse(String(b.provenance.acquired_at)),
+    );
+  const earlierInput = temporalInputs.find((a) => a.id === earlier);
+  const laterInputs = temporalInputs.filter(
+    (a) =>
+      earlierInput &&
+      a.id !== earlierInput.id &&
+      a.operation_id === earlierInput.operation_id &&
+      Date.parse(String(a.provenance.acquired_at)) >
+        Date.parse(String(earlierInput.provenance.acquired_at)),
+  );
+  const temporalReady = Boolean(
+    earlierInput && laterInputs.some((a) => a.id === later),
+  );
   const refresh = useCallback(async () => {
     if (!token) return;
     const [ps, as, us, ss, ds] = await Promise.all([
@@ -198,6 +224,8 @@ export default function Workbench() {
       value === "sentinel-2" ? "earthsearch_c1" : "planetary_computer",
     );
     setSceneId("");
+    setEarlier("");
+    setLater("");
     setIndexId("NDVI");
     setCategory("");
     setSelectedBands(["B04", "B03", "B02"]);
@@ -477,7 +505,7 @@ export default function Workbench() {
     busy ||
     !areaId ||
     (tool === "transforms" && operation === "temporal_diff"
-      ? !earlier || !later
+      ? !temporalReady
       : !sceneId);
 
   if (!sessionReady)
@@ -844,7 +872,10 @@ export default function Workbench() {
                       </button>
                       <p className="microcopy">
                         <CircleHelp size={13} />
-                        {t.maxArea}
+                        {t.maxArea.replace(
+                          "{limit}",
+                          usage ? String(usage.max_aoi_km2) : "…",
+                        )}
                       </p>
                       {mode === "test" && (
                         <button
@@ -1162,40 +1193,50 @@ export default function Workbench() {
                       {operation === "temporal_diff" ? (
                         <>
                           <p className="panel-description">{t.temporalHelp}</p>
-                          {[
-                            [t.earlier, earlier, setEarlier],
-                            [t.later, later, setLater],
-                          ].map(([label, value, set]) => (
-                            <label key={label as string}>
-                              {label as string}
+                          {(
+                            [
+                              [
+                                t.earlier,
+                                earlierInput?.id || "",
+                                (value: string) => {
+                                  setEarlier(value);
+                                  setLater("");
+                                },
+                                temporalInputs,
+                              ],
+                              [
+                                t.later,
+                                temporalReady ? later : "",
+                                setLater,
+                                laterInputs,
+                              ],
+                            ] as const
+                          ).map(([label, value, set, options]) => (
+                            <label key={label}>
+                              {label}
                               <select
-                                value={value as string}
-                                onChange={(e) =>
-                                  (set as (s: string) => void)(e.target.value)
-                                }
+                                value={value}
+                                disabled={label === t.later && !earlierInput}
+                                onChange={(e) => set(e.target.value)}
                               >
                                 <option value="">—</option>
-                                {completed
-                                  .filter(
-                                    (a) =>
-                                      a.project_id === projectId &&
-                                      a.aoi_id === areaId &&
-                                      a.operation_kind === "index" &&
-                                      (a.provenance.sensor || "sentinel-2") ===
-                                        sensor,
-                                  )
-                                  .map((a) => (
-                                    <option key={a.id} value={a.id}>
-                                      {a.operation_id} ·{" "}
-                                      {String(a.provenance.acquired_at).slice(
-                                        0,
-                                        10,
-                                      )}
-                                    </option>
-                                  ))}
+                                {options.map((a) => (
+                                  <option key={a.id} value={a.id}>
+                                    {a.operation_id} ·{" "}
+                                    {String(a.provenance.acquired_at).slice(
+                                      0,
+                                      10,
+                                    )}
+                                  </option>
+                                ))}
                               </select>
                             </label>
                           ))}
+                          {earlierInput && !laterInputs.length && (
+                            <p className="notice" role="status">
+                              {t.temporalNoLater}
+                            </p>
+                          )}
                         </>
                       ) : (
                         <label>
@@ -1748,18 +1789,22 @@ export default function Workbench() {
                     <div>
                       <dt>{t.credits}</dt>
                       <dd>
-                        {usage?.settled || 0} / {usage?.daily_limit || 5}
+                        {usage
+                          ? `${usage.settled} / ${usage.daily_limit}`
+                          : "—"}
                       </dd>
                     </div>
                     <div>
                       <dt>{t.active}</dt>
                       <dd>
-                        {usage?.reserved || 0} / {usage?.concurrent_limit || 1}
+                        {usage
+                          ? `${usage.reserved} / ${usage.concurrent_limit}`
+                          : "—"}
                       </dd>
                     </div>
                     <div>
                       <dt>{t.area}</dt>
-                      <dd>≤ {usage?.max_aoi_km2 || 100} km²</dd>
+                      <dd>{usage ? `≤ ${usage.max_aoi_km2} km²` : "—"}</dd>
                     </div>
                   </dl>
                   <p className="microcopy">{t.billing}</p>

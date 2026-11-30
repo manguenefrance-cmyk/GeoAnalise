@@ -1,6 +1,6 @@
 # API de teste sem custos — Render e Supabase
 
-Preparado em 24 de novembro de 2026. A interface está em https://geo-analise.vercel.app. O projeto Supabase Free **ARCAMBE GeoAnalytics** (`bmoabalkqotxrswcraby`) já foi criado e está saudável. O plano Render `exs-dc2q9hm7bikc739du5ng` está preparado, ainda sem aprovação/implantação. **A API ainda não foi publicada, nem existe validação real da integração completa destes fornecedores**. Não criar recursos pagos nem introduzir cartão para seguir este percurso.
+Atualizado em 30 de novembro de 2026. A interface em https://geo-analise.vercel.app já comunica com a API https://arcambe-api-ux2b.onrender.com. O proprietário aprovou o Blueprint e configurou os segredos; o serviço Render está no plano Free. O login Google foi confirmado e três análises Sentinel concluíram, com 21 produtos privados no Supabase. O percurso completo de downloads, Landsat e gestão da conta ainda está em validação. Não criar recursos pagos nem introduzir cartão para seguir este percurso. Os passos abaixo servem também para reinstalação.
 
 ## Componentes
 
@@ -17,14 +17,14 @@ Referências oficiais: [Render Free](https://render.com/docs/free), [Supabase pr
 
 O [projeto gratuito](https://supabase.com/dashboard/project/bmoabalkqotxrswcraby) já está criado na região `eu-central-1`. A organização confirmou plano Free e custo indicado de 0 por mês para o projeto. As 11 tabelas da aplicação já foram criadas no schema privado `arcambe`, com revisão Alembic `0003`; o arranque da API verifica/aplica apenas migrações pendentes. Guardar a senha da base de dados num gestor de senhas; defini-la/redefini-la pela consola se necessário. Não a enviar no chat.
 
-1. Em Storage, criar um bucket **privado**, com o ID `arcambe-artifacts`. Não ativar acesso público nem criar políticas públicas de leitura/escrita.
+1. Em Storage, confirmar o bucket **privado** `arcambe-artifacts`, já criado. Não ativar acesso público nem criar políticas públicas de leitura/escrita.
 2. Obter a ligação PostgreSQL pelo **Session pooler**, porta 5432. Esta opção evita a exigência de IPv6 da ligação direta; não usar o pooler de transações na porta 6543 neste perfil.
 3. Usar o formato `postgresql+psycopg://...` e acrescentar `sslmode=require` à ligação. Codificar caracteres especiais da senha na URL. A ligação vai apenas para `DATABASE_URL` no servidor Render.
 4. O endereço é `https://bmoabalkqotxrswcraby.supabase.co` e já está no Blueprint. Criar uma chave administrativa **secret** (`sb_secret_...`) para o backend; o adaptador envia-a apenas em `apikey`, sem a confundir com um JWT de utilizador. Também aceita a chave legada JWT `service_role`, com Bearer. Não usar `anon`/publishable. Guardar apenas no Render, nunca no GitHub, interface, captura ou chat.
 
 As migrações usam uma área privada `arcambe`, revogam privilégios de `PUBLIC`, `anon` e `authenticated` e ativam RLS nas tabelas. Não acrescentar esse schema aos schemas expostos pela Data API. A ligação do backend deve ser o proprietário dessas tabelas: o servidor mantém os controlos Firebase e de organização. A API REST pública do Supabase não é utilizada para ler as tabelas da aplicação.
 
-A validação real confirmou o índice espacial, a geração de MultiPolygon/SRID 4326 pelo trigger e o bloqueio dos papéis de navegador. As linhas temporárias do teste foram revertidas: continuam zero utilizadores, projetos e áreas da aplicação. A função tem um `search_path` fixo. O advisor conserva 11 mensagens **informativas** de RLS sem políticas: é o comportamento intencional de negação por defeito neste schema privado, usado apenas pelo backend proprietário. Não criar políticas amplas para silenciar esses avisos. Referência: [RLS sem políticas](https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy).
+A validação real confirmou o índice espacial, a geração de MultiPolygon/SRID 4326 pelo trigger e o bloqueio dos papéis de navegador. As linhas temporárias do ensaio inicial foram revertidas; entretanto o proprietário criou recursos reais e executou análises. A função tem um `search_path` fixo. O último advisor consultado conservava 11 mensagens **informativas** de RLS sem políticas: é o comportamento intencional de negação por defeito neste schema privado, usado apenas pelo backend proprietário. Não criar políticas amplas para silenciar esses avisos. Referência: [RLS sem políticas](https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy).
 
 Referências: [ligação PostgreSQL](https://supabase.com/docs/guides/database/connecting-to-postgres), [PostGIS](https://supabase.com/docs/guides/database/extensions/postgis), [buckets privados](https://supabase.com/docs/guides/storage/buckets/fundamentals).
 
@@ -34,7 +34,7 @@ O backend verifica assinatura, e-mail confirmado e revogação do token. Esta ve
 
 Preparar uma conta de serviço dedicada ao projeto `arcambe-geoanalytics`, com permissão `firebaseauth.users.get` (por exemplo `roles/firebaseauth.viewer`). Se for necessário um ficheiro JSON para este alojamento externo, criá-lo e colocá-lo **diretamente no armazenamento de segredos do Render**, com nome `firebase-admin.json`. Não usar uma chave administrativa geral quando é possível limitar a função. O caminho esperado é `/etc/secrets/firebase-admin.json`. Não enviar o ficheiro no chat, colocá-lo no repositório ou defini-lo como variável `NEXT_PUBLIC_*`.
 
-Em Firebase Authentication → Settings → Authorized domains, adicionar **`geo-analise.vercel.app`**, sem `https://` e sem caminho. Isto é necessário para o Google na nova origem. Os domínios autorizados ainda precisam de confirmação na consola do proprietário.
+Em Firebase Authentication → Settings → Authorized domains, confirmar **`geo-analise.vercel.app`**, sem `https://` e sem caminho. O domínio já foi autorizado e confirmado pela configuração pública do Firebase. A política de segurança da interface permite o carregador `https://apis.google.com`, necessário ao login Google.
 
 ## 3. Criar a API Render Free
 
